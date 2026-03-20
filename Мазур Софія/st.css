@@ -1,0 +1,114 @@
+/* --- Твої базові стилі з невеликими правками --- */
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Виправляємо box-sizing для всіх елементів */
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Центрування по вертикалі */
+  padding: 15px 5%; /* Використовуємо % замість px */
+  background: rgba(0, 0, 0, 0.8);
+  color: rgba(92, 64, 22, 0.632);
+  z-index: 1000;
+}
+
+.nav-links a {
+  color: rgba(80, 63, 36, 0.581);
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: bold;
+}
+
+section {
+  min-height: 100vh; /* min-height краще ніж height для адаптиву */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px; /* Збільшуємо відступ зверху через фіксоване меню */
+}
+
+/* Книжкова сітка */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(150px, 1fr)
+  ); /* Автоматична кількість колонок */
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 30px;
+}
+
+.book-card img {
+  width: 100%; /* Картинка підлаштовується під колонку */
+  max-width: 150px;
+  height: auto;
+  border-radius: 5px;
+  transition: transform 0.3s;
+}
+
+/* Акційна секція */
+.promo-container {
+  display: flex;
+  background: #7a3e3e;
+  padding: 40px;
+  border-radius: 15px;
+  max-width: 90%; /* Щоб не липло до країв на мобілках */
+}
+
+/* --- АДАПТИВНІСТЬ (@media) --- */
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem; /* Зменшуємо заголовок на смартфонах */
+  }
+
+  .navbar {
+    flex-direction: column; /* Логотип і меню один під одним */
+    padding: 10px;
+  }
+
+  .nav-links {
+    margin-top: 10px;
+  }
+
+  .nav-links a {
+    margin: 0 10px;
+    font-size: 0.9rem;
+  }
+
+  .promo-container {
+    flex-direction: column; /* Емодзі стають над текстом */
+    text-align: center;
+  }
+
+  .emojis {
+    flex-direction: row; /* Емодзі в ряд на мобілці */
+    justify-content: center;
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
+
+  .promo-text {
+    text-align: center;
+  }
+}
